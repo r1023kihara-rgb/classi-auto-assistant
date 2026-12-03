@@ -78,6 +78,20 @@ npm run dev
 
 ブラウザで `http://localhost:3000` を開いて利用してください。
 
+## 常時稼働（24時間利用・スマホからのアクセス）のためのデプロイ手順
+
+Antigravity のプレビューURL（`trycloudflare.com`）は開発中の一時トンネルのため、Antigravity を閉じると接続できなくなります（`Error 1033`）。  
+**Antigravity を閉じた状態でもスマホやPCからいつでも使えるようにするには**、この GitHub リポジトリを Docker 対応のクラウドホスティング（Render / Railway など）にデプロイしてください。
+
+### Render でのデプロイ手順（`render.yaml` 同梱済み）
+
+1. [Render](https://render.com/) に GitHub アカウントでログインします。
+2. **New +** → **Blueprint**（または **Web Service**）を選択し、`r1023kihara-rgb/classi-auto-assistant` を連携します。
+3. 環境変数 `GEMINI_API_KEY` にご自身の Gemini API キーを入力してデプロイします。
+4. 発行された `https://xxxx.onrender.com` の URL にアクセスすると、Antigravity を閉じていても 24 時間利用できます。
+
+> **注意**: Render の Free プランでは一定時間アクセスがないとスリープするため、最初のアクセス時に起動まで 30〜60 秒かかる場合があります。また、メモリ使用量の大きい Playwright 巡回を安定して動かす場合は Starter プラン以上または Railway の利用を推奨します。
+
 ## セキュリティ・利用上の注意
 
 - 入力された Classi ID・パスワードはサーバーのメモリ上（セッション単位）でのみ保持され、データベースやログファイルには一切保存されません。またログ出力時には自動的にマスクされます。
